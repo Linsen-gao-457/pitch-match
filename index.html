@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pitch Match</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Find your comfortable singing range, practise with a tuner, then match random notes without it.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Pitch Match">
+<meta name="theme-color" content="#ffcf33" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#3a2c00" media="(prefers-color-scheme: dark)">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<link rel="icon" href="icons/icon-192.png">
+<style>
+:root{color-scheme:light dark;
+  --bg:light-dark(#fff,#121110);--ink:light-dark(#17140c,#f6f1e4);--soft:light-dark(#625d50,#aba390);
+  --line:light-dark(#dcd8cc,#3a362c);--lamp:light-dark(#ffcf33,#3a2c00);--needle:light-dark(#c4210d,#ff7a5c);
+  --good:light-dark(#4fd08a,#0c5a35);--bad:light-dark(#b3200e,#ff8f75);--ok:light-dark(#0b6b3c,#63dc9b)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.45 "Avenir Next",Avenir,system-ui,sans-serif;
+  display:flex;flex-direction:column;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
+[hidden]{display:none!important}
+#field{background:var(--lamp);flex:1 0 46%;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  padding:calc(env(safe-area-inset-top) + 56px) 20px 20px;position:relative}
+#field.good{background:var(--good)}
+#field.dark{background:light-dark(#17140c,#000);color:#f6f1e4}
+#back{position:absolute;top:calc(env(safe-area-inset-top) + 6px);left:8px;background:none;color:inherit;border:0;width:auto;padding:0 12px}
+#count{position:absolute;top:calc(env(safe-area-inset-top) + 16px);right:20px;font-weight:600}
+#note{font-size:clamp(64px,20vw,96px);font-weight:700;line-height:1;margin:0;font-variant-numeric:tabular-nums}
+#sub{font-size:19px;font-weight:600;margin:6px 0 0;min-height:1.45em;text-align:center}
+#field svg{width:100%;max-width:440px;display:block}
+#dial{margin-bottom:-6px}
+#hand{transition:transform .09s linear;transform-origin:150px 160px}
+#ring{max-width:210px!important}
+#panel{flex:0 0 auto;width:100%;max-width:560px;margin:0 auto;padding:22px 20px calc(env(safe-area-inset-bottom) + 20px)}
+h1{font-size:30px;line-height:1.1;margin:0 0 8px;font-weight:700;letter-spacing:-.01em}
+#text{margin:0 0 18px;color:var(--soft)}
+button{font:inherit;font-weight:600;line-height:1.2;min-height:50px;width:100%;border-radius:10px;padding:12px 16px;
+  border:2px solid var(--ink);background:none;color:var(--ink);cursor:pointer;touch-action:manipulation}
+button.main{background:var(--ink);color:var(--bg)}
+button:disabled{opacity:.4;cursor:default}
+button:focus-visible{outline:3px solid var(--needle);outline-offset:2px}
+#buttons{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#buttons .wide{grid-column:1/-1}
+#extra:not(:empty){margin-bottom:18px}
+.step{display:grid;grid-template-columns:1fr 50px 64px 50px;align-items:center;gap:8px;padding:6px 0}
+.step button{padding:0;font-size:24px}
+.step output{font-size:22px;font-weight:700;text-align:center}
+.row{display:grid;grid-template-columns:48px 1fr;gap:8px;padding:9px 0;border-top:1px solid var(--line)}
+.row b{font-size:18px}.row span{text-align:right}
+.yes{color:var(--ok);font-weight:600}.no{color:var(--bad)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(min-aspect-ratio:1/1) and (max-height:560px){body{flex-direction:row}#field{flex:1 1 50%;min-height:100%}#panel{flex:1 1 50%;overflow:auto}}
+</style>
+</head>
+<body>
+<section id="field">
+  <button id="back" hidden>‹ Home</button>
+  <span id="count"></span>
+  <svg id="dial" viewBox="0 0 300 168" aria-hidden="true" hidden>
+    <g id="ticks" stroke="currentColor"></g>
+    <g id="hand"><path d="M148 160 150 24 152 160Z" fill="var(--needle)" stroke="var(--needle)" stroke-width="2"/></g>
+    <circle cx="150" cy="160" r="8" fill="currentColor"/>
+  </svg>
+  <svg id="keys" viewBox="0 0 290 90" role="img" aria-label="Keyboard showing your range" hidden></svg>
+  <svg id="ring" viewBox="0 0 120 120" aria-hidden="true" hidden>
+    <circle cx="60" cy="60" r="50" fill="none" stroke="currentColor" stroke-opacity=".22" stroke-width="9"/>
+    <circle id="arc" cx="60" cy="60" r="50" fill="none" stroke="currentColor" stroke-width="9" pathLength="100"
+      stroke-dasharray="0 100" transform="rotate(-90 60 60)"/>
+  </svg>
+  <p id="note"></p>
+  <p id="sub"></p>
+</section>
+<main id="panel">
+  <h1 id="title" aria-live="polite"></h1>
+  <p id="text" aria-live="polite"></p>
+  <div id="extra"></div>
+  <div id="buttons"></div>
+</main>
+<noscript>Pitch Match needs JavaScript.</noscript>
+<script type="module" src="app.js"></script>
+</body>
+</html>

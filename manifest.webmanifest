@@ -1,0 +1,14 @@
+{
+  "name": "Pitch Match",
+  "short_name": "Pitch Match",
+  "description": "Find your singing range and match notes by ear.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffcf33",
+  "theme_color": "#ffcf33",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }
+  ]
+}
